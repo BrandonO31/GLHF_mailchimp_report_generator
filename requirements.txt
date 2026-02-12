@@ -1,0 +1,4 @@
+mailchimp-marketing==3.0.80
+python-dotenv==1.2.1
+pandas==3.0.0
+matplotlib==3.10.8
