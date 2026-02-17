@@ -13,13 +13,16 @@ try:
     list_id = input("Enter Mailchimp list ID: ").strip()
 
     response = client.lists.list_segments(
-        list_id,      # use the input
-        type="saved", # static = tags, saved = segments
-        count=10,     # number of segments to retrieve (default is 10, max is 1000)
-        offset=0
+        list_id,
+        type="static",      
+        count=1000,    
+        since_created_at="2025-12-31T00:00:00+00:00",
+        
+        
     )
 
     print(response)
 
 except ApiClientError as error:
     print("Error: {}".format(error.text))
+

@@ -19,7 +19,10 @@ def get_all_lists():
 def get_segments(list_id):
     """Return all segments for a given list ID."""
     try:
-        response = client.lists.list_segments(list_id)
+        response = client.lists.list_segments(list_id,      # use the input
+        type="saved", 
+        count=1000,   
+        offset=0) 
         return response.get("segments", [])
     except ApiClientError as e:
         print(f"Error fetching segments for list {list_id}: {e.text}")
@@ -29,7 +32,7 @@ def get_segments(list_id):
 def get_segment(list_id, segment_id):
     """Return info for a specific segment."""
     try:
-        response = client.lists.get_segment(list_id, segment_id)
+        response = client.lists.get_segment(list_id, segment_id)  
         return response
     except ApiClientError as e:
         print(f"Error fetching segment {segment_id} in list {list_id}: {e.text}")
