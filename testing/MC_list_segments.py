@@ -16,7 +16,8 @@ try:
         list_id,
         type="static",      
         count=1000,    
-        since_created_at="2025-12-31T00:00:00+00:00",
+        # since_created_at="2020-01-01T00:00:00+00:00",
+        before_created_at="2018-12-31T23:59:59+00:00"
         
         
     )

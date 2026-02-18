@@ -18,6 +18,7 @@ AUDIENCE_COLUMNS = ["PSP", "CJ", "PS", "GHLF", "50SN"]
 
 dashboard = [
     {"Therapeutic Area": "Rheumatology", "Condition": "Rheumatoid Arthritis", "PSP": 0, "CJ": 0, "PS": 0, "GHLF": 0, "50SN": 0},
+    {"Therapeutic Area": "Rheumatology", "Condition": "Gout", "PSP": 0, "CJ": 0, "PS": 0, "GHLF": 0, "50SN": 0},
     {"Therapeutic Area": "Gastroentrology", "Condition": "IBD (e.g. Crohn's Disease, Ulcerative Colitis)", "PSP": 0, "CJ": 0, "PS": 0, "GHLF": 0, "50SN": 0},
     {"Therapeutic Area": "Respiratory", "Condition": "Lung disease (e.g. asthma, COPD, chronic bronchytis, emphysema)", "PSP": 0, "CJ": 0, "PS": 0, "GHLF": 0, "50SN": 0},
     {"Therapeutic Area": "Cardiology", "Condition": "Heart disease or blood pressure issues (coronary artery disease, hypertension/high blood pressure, cardiovascular disease, etc)", "PSP": 0, "CJ": 0, "PS": 0, "GHLF": 0, "50SN": 0},
@@ -29,20 +30,33 @@ dashboard = [
 AUDIENCE_IDS = {
     "PSP": "e0b05b1451",
     "CJ": "2a31b3d2f0",
-    "PS": "7c515b76d6",
+    "PS": "7c515b76d6", #confirm if this is Arthritis power
     "GHLF": "8fc376e9ac",
     "50SN": "7a423dd451"
 }
 
 #Rheumatoid Arthritis segment IDS for each audience
 
+# Use testing/MC_get_seg_by_name to find segment IDs for Gout and update the corresponding dict accordingly
+
 RA_SEGMENT_IDS = {
     "PSP": "48262",
     "CJ": "53190",
-    "PS": "3304785",
+    "PS": "3304785", 
     "GHLF": "52630",
     "50SN": "53014"
 }
+
+
+GOUT_SEGMENT_IDS = {
+    "PSP": "48417",
+    "CJ": "44753",
+    "PS": "44757",
+    "GHLF": "52570",
+    "50SN": "53502"
+}
+
+
 
 #Grabbing member_counts for Rheumatoid Arthritis tags for corresponding audiences TESTING PURPOSES
 
@@ -69,11 +83,21 @@ RA_SEGMENT_IDS = {
 #__________________________________________________________________________________________________________________
 
 
+
 # Updating dashboard w real member_counts
 for audience in AUDIENCE_COLUMNS:
     response = get_segment(AUDIENCE_IDS[audience], RA_SEGMENT_IDS[audience])
+    response2 = get_segment(AUDIENCE_IDS[audience], GOUT_SEGMENT_IDS[audience])
     dashboard[0][audience] = response["member_count"]
+    dashboard[1][audience] = response2["member_count"]
 
-# Convert to DataFrame and export
+
+
+
+
+
 df = pd.DataFrame(dashboard)
 print(df)
+
+
+
